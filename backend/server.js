@@ -4,11 +4,13 @@ const path = require('path');
 const cors = require('cors');
 const dotenv = require('dotenv');
 const connectDB = require('./config/db');
+const { warnAboutMissingSecrets } = require('./config/secrets');
 const { initSocket } = require('./services/socket');
 const { ensureSeedData } = require('./scripts/seed');
 
 // Load environment variables
 dotenv.config();
+warnAboutMissingSecrets();
 
 const startServer = async () => {
   const dbStatus = await connectDB();

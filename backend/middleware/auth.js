@@ -1,4 +1,5 @@
 const jwt = require('jsonwebtoken');
+const { getJwtSecret } = require('../config/secrets');
 
 const protect = (req, res, next) => {
   let token;
@@ -9,7 +10,7 @@ const protect = (req, res, next) => {
   ) {
     try {
       token = req.headers.authorization.split(' ')[1];
-      const decoded = jwt.verify(token, process.env.JWT_SECRET || 'ipl_mega_auction_secret_2026_key_9876');
+      const decoded = jwt.verify(token, getJwtSecret());
 
       req.user = decoded;
       next();

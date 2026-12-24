@@ -1,5 +1,6 @@
 const { Server } = require('socket.io');
 const jwt = require('jsonwebtoken');
+const { getJwtSecret } = require('../config/secrets');
 
 // MongoDB models (only used in non-demo mode)
 let Player, Team, AuctionState, BidHistory;
@@ -187,7 +188,7 @@ const initSocket = (server, demoMode = false) => {
     }
 
     try {
-      const jwtSecret = process.env.JWT_SECRET || 'ipl_mega_auction_secret_2026_key_9876';
+      const jwtSecret = getJwtSecret();
       const cleanToken = token.startsWith('Bearer ') ? token.split(' ')[1] : token;
       const decoded = jwt.verify(cleanToken, jwtSecret);
       socket.user = decoded;

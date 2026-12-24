@@ -31,4 +31,4 @@ npm install
 npm run dev
 ```
 
-Set these in `backend/.env`: `MONGO_URI`, `JWT_SECRET`, `ADMIN_USERNAME`, `ADMIN_PASSWORD`. Set `VITE_BACKEND_URL` for the frontend. Always set your own secret and admin password before deploying.
+Set these in `backend/.env`: `MONGO_URI`, `JWT_SECRET`, `ADMIN_USERNAME`, `ADMIN_PASSWORD`. Set `VITE_BACKEND_URL` for the frontend. Admin sign-in stays off until `ADMIN_PASSWORD` is set. Without `JWT_SECRET`, the server uses a temporary secret and signs everyone out when it restarts.

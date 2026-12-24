@@ -4,11 +4,12 @@ const jwt = require('jsonwebtoken');
 const bcrypt = require('bcryptjs');
 const Team = require('../models/Team');
 const { protect } = require('../middleware/auth');
+const { getJwtSecret, getAdminPassword } = require('../config/secrets');
 const { getDemoTeamByUsername, getDemoMe } = require('../lib/demoData');
 
 // Generate JWT token helper
 const generateToken = (payload) => {
-  return jwt.sign(payload, process.env.JWT_SECRET || 'ipl_mega_auction_secret_2026_key_9876', {
+  return jwt.sign(payload, getJwtSecret(), {
     expiresIn: '7d'
   });
 };
@@ -25,9 +26,9 @@ router.post('/login', async (req, res) => {
 
   // 1. Check if user is Admin
   const adminUsername = process.env.ADMIN_USERNAME || 'admin';
-  const adminPassword = process.env.ADMIN_PASSWORD || 'admin123';
+  const adminPassword = getAdminPassword();
 
-  if (username.toLowerCase() === adminUsername.toLowerCase() && password === adminPassword) {
+  if (adminPassword && username.toLowerCase() === adminUsername.toLowerCase() && password === adminPassword) {
     const token = generateToken({
       id: 'admin',
       username: adminUsername,
